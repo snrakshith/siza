@@ -103,8 +103,8 @@ Copy into `imported/` with original folder names. Bundles that contain multiple 
 - `react-toolkit/src/utils/` and `src/server/` → `@your-org/react-toolkit/utils` and `/server` (formerly es-toolkit-expanded)
 - `kubernetes-helm-starter-kit/` → Shipyard chart
 - `app-service-0.1.0/` → historical chart retired; use [the maintained chart](../../kubernetes-helm-starter-kit/charts/app-service)
-- `cpg_kubera_documentation_bundle/` → Kubera PDF specs
-- `Cross_Cutting_Capabilities_A_to_R_PDFs/` → Platform Libraries PDF specs
+- [kubera-monorepo/docs/](../../kubera-monorepo/docs/) → Kubera PDF specs (formerly `cpg_kubera_documentation_bundle/`)
+- [saas-paas-capabilities-monorepo/docs/](../../saas-paas-capabilities-monorepo/docs/) → Platform Libraries PDF specs (formerly `Cross_Cutting_Capabilities_A_to_R_PDFs/`)
 
 ## Promote bundled OS into `products/` (copy, do not delete)
 
