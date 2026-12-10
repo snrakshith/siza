@@ -25,7 +25,11 @@ isProject: false
 
 # Unify Sapling Cloud (docs stay with products; official names)
 
+> **Current repository layout:** all existing project and snapshot directories are directly under the repository root. The `imported/` and `products/` grouping shown in this historical future-state plan is superseded for current paths; future architecture work must use root-level project directories unless a separate layout change is approved. The integration goals and phase statuses below remain unchanged.
+
 Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in architecture, PRDs, HLDs, LLDs, SDKs, and implementation.
+
+> **Toolkit consolidation:** validation and the ES utilities now live in one `react-toolkit/` package. The proposed separate packages in the future architecture below are historical, not current directory locations. See the [consolidation guide](../../react-toolkit/docs/CONSOLIDATION.md).
 
 ## Decisions that stay
 
@@ -43,7 +47,7 @@ Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in arch
 - Developer portal: **Sapling Console**
 - Unified SDK: **`@sapling/sdk`**
 - Identity and access: **Sapling IdentityOS**
-- Product intelligence: **Sapling InsightOS** (this is [pi-platform](g:\sapling\Product_Intelligence_TypeScript_Monorepo\pi-platform), not the suite BI module)
+- Product intelligence: **Sapling InsightOS** (this is [pi-platform](../../pi-platform), not the suite BI module)
 - Billing and entitlements: **Sapling Kubera**
 - Database PaaS: **Sapling DataForge**
 - Notifications: **Sapling Pingora**
@@ -56,24 +60,24 @@ Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in arch
 
 Today they happen to live in two bundles. Target layout treats each like Orbit:
 
-- **Sapling IdentityOS** — from [sapling-core `apps/api/src/identity.ts`](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\identity.ts)
-- **Sapling DocumentOS** — from [documents.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\documents.ts)
-- **Sapling AuditOS** — from [audit.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\audit.ts)
-- **Sapling GatewayOS** — from [gateway.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\gateway.ts) (API keys and route config). Distinct from the new Console **BFF** in `apps/gateway`.
-- **Sapling ConsentOS** — from [apps/consent-api](g:\sapling\sapling-governance\sapling-governance\apps\consent-api)
-- **Sapling ComplianceOS** — from [apps/compliance-api](g:\sapling\sapling-governance\sapling-governance\apps\compliance-api)
+- **Sapling IdentityOS** — from [sapling-core `apps/api/src/identity.ts`](../../sapling-core/apps/api/src/identity.ts)
+- **Sapling DocumentOS** — from [documents.ts](../../sapling-core/apps/api/src/documents.ts)
+- **Sapling AuditOS** — from [audit.ts](../../sapling-core/apps/api/src/audit.ts)
+- **Sapling GatewayOS** — from [gateway.ts](../../sapling-core/apps/api/src/gateway.ts) (API keys and route config). Distinct from the new Console **BFF** in `apps/gateway`.
+- **Sapling ConsentOS** — from [apps/consent-api](../../sapling-governance/apps/consent-api)
+- **Sapling ComplianceOS** — from [apps/compliance-api](../../sapling-governance/apps/compliance-api)
 
 **Named now (no official name existed):**
 
-- Headless CMS ([sapling-cms](g:\sapling\sapling-cms\sapling-cms)): **Sapling Folio**
-- 12-domain IaaS catalog ([sapling-internal-cloud](g:\sapling\sapling-internal-cloud\sapling-cloud)): **Sapling Control Plane**
-- Validation lib ([foundation-validation](g:\sapling\foundation-validation\foundation-validation)): **`@sapling/validation`**
-- React toolkit ([react-toolkit-mvp](g:\sapling\react-toolkit-mvp\react-toolkit)): **`@sapling/react-toolkit`**
-- Utility toolkit ([es-toolkit-expanded](g:\sapling\es-toolkit-expanded)): **`@sapling/toolkit`**
+- Headless CMS ([sapling-cms](../../sapling-cms)): **Sapling Folio**
+- 12-domain IaaS catalog ([sapling-internal-cloud](../../sapling-cloud)): **Sapling Control Plane**
+- Validation lib ([foundation-validation](../../react-toolkit/src/validation)): **`@your-org/react-toolkit/validation`** (current package; earlier naming proposal superseded)
+- React toolkit ([react-toolkit-mvp](../../react-toolkit)): **`@sapling/react-toolkit`**
+- Utility toolkit ([es-toolkit-expanded](../../react-toolkit/src/utils)): **`@your-org/react-toolkit/utils`** (current package; earlier naming proposal superseded)
 - Cross-cutting libs: **Sapling Platform Libraries** (`@platform/*` A–R stay named as-is until a later rename)
-- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](g:\sapling\kubernetes-helm-starter-kit\kubernetes-helm-starter-kit); keep [app-service-0.1.0](g:\sapling\app-service-0.1.0) as history)
+- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](../../kubernetes-helm-starter-kit); the duplicate historical root chart was retired and is recoverable from Git history)
 
-Business Suite areas in [ARCHITECTURE.md](g:\sapling\sapling-business-suite-unified-ui\sapling-business-suite\docs\ARCHITECTURE.md) stay suite modules (ReachOS, DealOS, RevenueOS, CareOS, PeopleOS, FinanceOS, GovernanceOS, ProductOS, OperationsOS). Suite **GovernanceOS** is legal/business process, not ConsentOS/ComplianceOS. Suite analytics stays **BusinessIntelligence** and consumes **InsightOS**.
+Business Suite areas in [ARCHITECTURE.md](../../sapling-business-suite/docs/ARCHITECTURE.md) stay suite modules (ReachOS, DealOS, RevenueOS, CareOS, PeopleOS, FinanceOS, GovernanceOS, ProductOS, OperationsOS). Suite **GovernanceOS** is legal/business process, not ConsentOS/ComplianceOS. Suite analytics stays **BusinessIntelligence** and consumes **InsightOS**.
 
 Phase 0 does **not** rewrite every `package.json` inside `imported/`. New product folders and Console/SDK use official names. `docs/architecture/NAMING.md` maps old folders to products.
 
@@ -81,26 +85,26 @@ Phase 0 does **not** rewrite every `package.json` inside `imported/`. New produc
 
 Copy into `imported/` with original folder names. Bundles that contain multiple products stay as **source snapshots**; products are promoted next to them.
 
-- `imported/sapling-core/` — snapshot only (today one Express API with four modules + shared `docs/`)
-- `imported/sapling-governance/` — snapshot only (today consent-api + compliance-api + one console)
-- `imported/sapling-cloud/` → Control Plane
-- `imported/sapling-business-suite/` → Business Suite
-- `imported/sapling-cms/` → Folio
-- `imported/dbaas-platform/` → DataForge
-- `imported/notification-paas/` → Pingora
-- `imported/internal-workflow-paas/` → FlowForge
-- `imported/atlas-web-intelligence-platform/` → ScoutAI
-- `imported/pi-platform/` → InsightOS
-- `imported/mobile-delivery-paas/` → Orbit
-- `imported/kubera-monorepo/` → Kubera
-- `imported/saas-paas-capabilities-monorepo/` → Platform Libraries
-- `imported/foundation-validation/` → `@sapling/validation`
-- `imported/react-toolkit/` → `@sapling/react-toolkit`
-- `imported/es-toolkit-expanded/` → `@sapling/toolkit`
-- `imported/kubernetes-helm-starter-kit/` → Shipyard chart
-- `imported/app-service-0.1.0/` → Shipyard historical chart
-- `imported/cpg_kubera_documentation_bundle/` → Kubera PDF specs
-- `imported/Cross_Cutting_Capabilities_A_to_R_PDFs/` → Platform Libraries PDF specs
+- `sapling-core/` — snapshot only (today one Express API with four modules + shared `docs/`)
+- `sapling-governance/` — snapshot only (today consent-api + compliance-api + one console)
+- `sapling-cloud/` → Control Plane
+- `sapling-business-suite/` → Business Suite
+- `sapling-cms/` → Folio
+- `dbaas-platform/` → DataForge
+- `notification-paas/` → Pingora
+- `internal-workflow-paas/` → FlowForge
+- `atlas-web-intelligence-platform/` → ScoutAI
+- `pi-platform/` → InsightOS
+- `mobile-delivery-paas/` → Orbit
+- `kubera-monorepo/` → Kubera
+- `saas-paas-capabilities-monorepo/` → Platform Libraries
+- `react-toolkit/src/validation/` → `@your-org/react-toolkit/validation` (formerly foundation-validation)
+- `react-toolkit/` → `@sapling/react-toolkit`
+- `react-toolkit/src/utils/` and `src/server/` → `@your-org/react-toolkit/utils` and `/server` (formerly es-toolkit-expanded)
+- `kubernetes-helm-starter-kit/` → Shipyard chart
+- `app-service-0.1.0/` → historical chart retired; use [the maintained chart](../../kubernetes-helm-starter-kit/charts/app-service)
+- [kubera-monorepo/docs/](../../kubera-monorepo/docs/) → Kubera PDF specs (formerly `cpg_kubera_documentation_bundle/`)
+- [saas-paas-capabilities-monorepo/docs/](../../saas-paas-capabilities-monorepo/docs/) → Platform Libraries PDF specs (formerly `Cross_Cutting_Capabilities_A_to_R_PDFs/`)
 
 ## Promote bundled OS into `products/` (copy, do not delete)
 
@@ -118,8 +122,8 @@ products/
 
 How the copy maps from current code:
 
-- sapling-core is a modular monolith: [identity.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\identity.ts), [documents.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\documents.ts), [audit.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\audit.ts), [gateway.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\gateway.ts), shared [schema.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\schema.ts) / [common.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\common.ts). Each product gets its own `apps/api`, schema slice, and `docs/` (copy relevant HLD/LLD/PRD sections; leave the combined files in `imported/sapling-core/docs/`).
-- sapling-governance already has two deployables ([consent-api](g:\sapling\sapling-governance\sapling-governance\apps\consent-api), [compliance-api](g:\sapling\sapling-governance\sapling-governance\apps\compliance-api)). Split the unified console later; until then Console can mount the existing UI at `/consentos` and `/complianceos` with different default routes. Copy each API + SDK + its docs into `products/`. Keep `imported/sapling-governance/` intact.
+- sapling-core is a modular monolith: [identity.ts](../../sapling-core/apps/api/src/identity.ts), [documents.ts](../../sapling-core/apps/api/src/documents.ts), [audit.ts](../../sapling-core/apps/api/src/audit.ts), [gateway.ts](../../sapling-core/apps/api/src/gateway.ts), shared [schema.ts](../../sapling-core/apps/api/src/schema.ts) / [common.ts](../../sapling-core/apps/api/src/common.ts). Each product gets its own `apps/api`, schema slice, and `docs/` (copy relevant HLD/LLD/PRD sections; leave the combined files in `sapling-core/docs/`).
+- sapling-governance already has two deployables ([consent-api](../../sapling-governance/apps/consent-api), [compliance-api](../../sapling-governance/apps/compliance-api)). Split the unified console later; until then Console can mount the existing UI at `/consentos` and `/complianceos` with different default routes. Copy each API + SDK + its docs into `products/`. Keep `sapling-governance/` intact.
 
 Shared Postgres in the snapshot is an implementation accident, not a product boundary (core HLD already says that).
 
@@ -127,8 +131,8 @@ Shared Postgres in the snapshot is an implementation accident, not a product bou
 
 Do **not** flatten ~271 `docs/` files plus READMEs/PDFs into one site.
 
-- Snapshot docs stay under `imported/<tree>/docs/`.
-- Promoted OS products each get a `docs/` folder (copied/split from the bundle) so a team opening `products/identityos/` sees IdentityOS PRD/HLD/LLD without reading sapling-core.
+- Snapshot docs stay under `<tree>/docs/`.
+- Promoted OS products each get a `docs/` folder (copied/split from the bundle) so a team opening `identityos/` sees IdentityOS PRD/HLD/LLD without reading sapling-core.
 - Foundation-validation and es-toolkit docs at package root stay there.
 - Umbrella `docs/` is an **index only**: OWNERSHIP.md, NAMING.md, IMPORT_MANIFEST.md, catalog.md (one row per product, not per old repo).
 - Conflicting docs both stay; OWNERSHIP.md is runtime truth.
@@ -235,8 +239,8 @@ flowchart TB
 ### Phase 0 — House, name, and split OS products
 
 - Init repo, pnpm + turbo, copy all 20 trees into `imported/`.
-- Copy sapling-core modules into `products/identityos`, `products/documentos`, `products/auditos`, `products/gatewayos`.
-- Copy sapling-governance APIs into `products/consentos`, `products/complianceos`.
+- Copy sapling-core modules into `identityos/`, `documentos/`, `auditos/`, `gatewayos/`.
+- Copy sapling-governance APIs into `consentos/`, `complianceos/`.
 - Collision-safe npm names; NAMING.md, OWNERSHIP.md, IMPORT_MANIFEST.md, catalog.md.
 
 ### Phase 1 — Sapling Console + IdentityOS
@@ -259,7 +263,7 @@ flowchart TB
 ### Phase 4 — Consume (later)
 
 - RevenueOS → Kubera; CareOS → Pingora; Folio approvals → FlowForge; BusinessIntelligence → InsightOS; Folio files → DocumentOS; all products → IdentityOS + AuditOS.
-- Only then consider retiring the `imported/sapling-core` and `imported/sapling-governance` snapshots. Still no silent deletes.
+- Only then consider retiring the `sapling-core` and `sapling-governance` snapshots. Still no silent deletes.
 
 ## Success
 

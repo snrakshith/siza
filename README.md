@@ -1,3 +1,22 @@
+# Siza repository
+
+## Repository navigation
+
+All projects, imported snapshots and portfolio material live directly at the repository root. Categories below are navigation labels only, not directories. Each project keeps its existing internal layout and independent build configuration.
+
+| Category | Root entries |
+| --- | --- |
+| Products | [harbor/](harbor/), [kingsmen/](kingsmen/), [krafta/](krafta/), [loki/](loki/), [murphui/](murphui/), [vaulta/](vaulta/) |
+| Portfolio | [60a-site/](60a-site/), [cartiva/](cartiva/), [forma/](forma/), [jotly/](jotly/), [learnova/](learnova/), [plan.md](plan.md), [relato/](relato/), [school-site](school-site), [school.md](school.md) |
+| Imported snapshots | [atlas-web-intelligence-platform/](atlas-web-intelligence-platform/), [dbaas-platform/](dbaas-platform/), [internal-workflow-paas/](internal-workflow-paas/), [kubera-monorepo/](kubera-monorepo/), [kubernetes-helm-starter-kit/](kubernetes-helm-starter-kit/), [mobile-delivery-paas/](mobile-delivery-paas/), [notification-paas/](notification-paas/), [pi-platform/](pi-platform/), [react-toolkit/](react-toolkit/) (includes validation and utilities), [saas-paas-capabilities-monorepo/](saas-paas-capabilities-monorepo/), [sapling-business-suite/](sapling-business-suite/), [sapling-cloud/](sapling-cloud/), [sapling-cms/](sapling-cms/), [sapling-core/](sapling-core/), [sapling-governance/](sapling-governance/) |
+| Repository documentation | [`docs/`](docs/) and [`.cursor/plans/`](.cursor/plans/) |
+
+Start with the [repository structure and relocation map](docs/repository-structure.md). Open the relevant project's own README or manifest for local setup. This repository remains a collection of independent projects, not a unified dependency workspace.
+
+The original Kubera and cross-cutting architecture PDFs are available directly in [Kubera documentation](kubera-monorepo/docs/) and [SaaS/PaaS capabilities documentation](saas-paas-capabilities-monorepo/docs/).
+
+## Ecosystem vision (existing content)
+
 sapling ecosystem
 
 For Sapling Cloud, this distinction is extremely important because it determines which capabilities should be reusable platform primitives, which should be optional modules, and which should belong to the actual application.
