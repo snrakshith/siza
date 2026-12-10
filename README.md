@@ -1,3 +1,19 @@
+# Siza repository
+
+## Repository navigation
+
+| Directory | Purpose |
+| --- | --- |
+| [`products/`](products/) | Existing product implementations. |
+| [`portfolio/`](portfolio/) | Independent portfolio applications and the existing school-site Git link. |
+| [`imported/`](imported/) | Original standalone platform, library, infrastructure and specification snapshots; each project starts at its actual root. |
+| [`docs/`](docs/) | Ecosystem-level architecture, direction and repository navigation. |
+| [`.cursor/plans/`](.cursor/plans/) | Existing engineering plans. |
+
+Start with the [repository structure and relocation map](docs/repository-structure.md). For a specific application, open its own README or manifest; this repository is a collection of independent projects, not a newly unified package workspace.
+
+## Ecosystem vision (existing content)
+
 sapling ecosystem
 
 For Sapling Cloud, this distinction is extremely important because it determines which capabilities should be reusable platform primitives, which should be optional modules, and which should belong to the actual application.
