@@ -1,19 +1,32 @@
-# React Toolkit — original lightweight implementations
+# React Toolkit — unified application toolkit
 
 A TypeScript-first React package containing commonly used hooks, a small external-store state manager, and an original query-cache/data-fetching layer. It is inspired by common developer needs, **not a fork or a drop-in compatible clone** of Zustand or TanStack Query. No Zustand or TanStack Query dependency is used.
 
 > **Status:** starter implementation / MVP. Review the limitations in `docs/ROADMAP.md` before production adoption. This package is not yet security-reviewed or fully parity-tested.
 
+## Unified modules
+
+One package now contains the original React hooks, state and query APIs, the complete ES utility toolkit and foundation schema validator. See [module map and migration guide](docs/CONSOLIDATION.md) for every entry point, runtime boundary and preserved original file.
+
+```ts
+import { v } from "@your-org/react-toolkit/validation";
+import { chunk } from "@your-org/react-toolkit/utils";
+import { addDays } from "@your-org/react-toolkit/utils/date";
+```
+
+For Node-only helpers use `@your-org/react-toolkit/server`; for framework-free validation and utilities use their subpaths rather than the React-dependent root import.
+
 ## Requirements
 - Node.js 18+
-- React 18+
-- TypeScript 5.6+ recommended
+- React 18+ for React hooks, state, query and the root entry; optional for standalone utilities and validation
+- TypeScript 5.8+ recommended
 
 ## Install locally
 ```bash
 npm install
 npm run build
 npm test
+npm run verify
 ```
 Publishable package files are emitted to `dist/`. Install in another project using a registry package once you set your npm scope and publish it.
 

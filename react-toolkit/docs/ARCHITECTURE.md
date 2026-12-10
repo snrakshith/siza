@@ -25,3 +25,6 @@
 
 ## Non-goals for MVP
 Persistence of query cache, infinite queries, suspense, devtools, cross-tab synchronization, automatic garbage collection tuning, and complete TanStack Query semantics.
+
+## Unified package boundaries
+The `src/validation/` and `src/utils/` modules are framework-independent. `src/server/server.ts` is Node-only and is deliberately not re-exported by the root or utility barrel. Existing hooks/state/query paths are unchanged. Utility namespaces avoid collisions such as `identity`, `tryCatch`, and `formatDate`. See [CONSOLIDATION.md](CONSOLIDATION.md).

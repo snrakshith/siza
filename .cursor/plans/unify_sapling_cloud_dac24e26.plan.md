@@ -29,6 +29,8 @@ isProject: false
 
 Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in architecture, PRDs, HLDs, LLDs, SDKs, and implementation.
 
+> **Toolkit consolidation:** validation and the ES utilities now live in one `react-toolkit/` package. The proposed separate packages in the future architecture below are historical, not current directory locations. See the [consolidation guide](../../react-toolkit/docs/CONSOLIDATION.md).
+
 ## Decisions that stay
 
 - One umbrella monorepo; **no code or docs deleted**.
@@ -69,11 +71,11 @@ Today they happen to live in two bundles. Target layout treats each like Orbit:
 
 - Headless CMS ([sapling-cms](../../sapling-cms)): **Sapling Folio**
 - 12-domain IaaS catalog ([sapling-internal-cloud](../../sapling-cloud)): **Sapling Control Plane**
-- Validation lib ([foundation-validation](../../foundation-validation)): **`@sapling/validation`**
+- Validation lib ([foundation-validation](../../react-toolkit/src/validation)): **`@your-org/react-toolkit/validation`** (current package; earlier naming proposal superseded)
 - React toolkit ([react-toolkit-mvp](../../react-toolkit)): **`@sapling/react-toolkit`**
-- Utility toolkit ([es-toolkit-expanded](../../es-toolkit-expanded)): **`@sapling/toolkit`**
+- Utility toolkit ([es-toolkit-expanded](../../react-toolkit/src/utils)): **`@your-org/react-toolkit/utils`** (current package; earlier naming proposal superseded)
 - Cross-cutting libs: **Sapling Platform Libraries** (`@platform/*` A–R stay named as-is until a later rename)
-- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](../../kubernetes-helm-starter-kit); keep [app-service-0.1.0](../../app-service) as history)
+- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](../../kubernetes-helm-starter-kit); the duplicate historical root chart was retired and is recoverable from Git history)
 
 Business Suite areas in [ARCHITECTURE.md](../../sapling-business-suite/docs/ARCHITECTURE.md) stay suite modules (ReachOS, DealOS, RevenueOS, CareOS, PeopleOS, FinanceOS, GovernanceOS, ProductOS, OperationsOS). Suite **GovernanceOS** is legal/business process, not ConsentOS/ComplianceOS. Suite analytics stays **BusinessIntelligence** and consumes **InsightOS**.
 
@@ -96,11 +98,11 @@ Copy into `imported/` with original folder names. Bundles that contain multiple 
 - `mobile-delivery-paas/` → Orbit
 - `kubera-monorepo/` → Kubera
 - `saas-paas-capabilities-monorepo/` → Platform Libraries
-- `foundation-validation/` → `@sapling/validation`
+- `react-toolkit/src/validation/` → `@your-org/react-toolkit/validation` (formerly foundation-validation)
 - `react-toolkit/` → `@sapling/react-toolkit`
-- `es-toolkit-expanded/` → `@sapling/toolkit`
+- `react-toolkit/src/utils/` and `src/server/` → `@your-org/react-toolkit/utils` and `/server` (formerly es-toolkit-expanded)
 - `kubernetes-helm-starter-kit/` → Shipyard chart
-- `app-service-0.1.0/` → Shipyard historical chart
+- `app-service-0.1.0/` → historical chart retired; use [the maintained chart](../../kubernetes-helm-starter-kit/charts/app-service)
 - `cpg_kubera_documentation_bundle/` → Kubera PDF specs
 - `Cross_Cutting_Capabilities_A_to_R_PDFs/` → Platform Libraries PDF specs
 

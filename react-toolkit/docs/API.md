@@ -43,3 +43,6 @@
 `useQuery` returns status flags and `refetch`. A background refetch retains existing data. Errors are retained in the cache; `refetch()` resolves cached data after errors rather than throwing, so inspect `isError` for state. This behavior is intentionally simpler than mature query libraries.
 
 `useMutation` returns `mutate` (fire-and-forget; errors are handled in result state) and `mutateAsync` (rejects on failure). Callback errors are currently handled through the same mutation error path.
+
+## Validation and utilities
+See [CONSOLIDATION.md](CONSOLIDATION.md) for the full subpath map and [validation](validation/README.md) and [utility](utilities/README.md) documentation for the original capabilities.
