@@ -1,4 +1,4 @@
-# School Management System - Frontend
+# School Management System
 
 A comprehensive React-based frontend for the School Management System built with Vite, TypeScript, and styled-components.
 
