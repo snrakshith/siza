@@ -2,15 +2,16 @@
 
 ## Repository navigation
 
-| Directory | Purpose |
-| --- | --- |
-| [`products/`](products/) | Existing product implementations. |
-| [`portfolio/`](portfolio/) | Independent portfolio applications and the existing school-site Git link. |
-| [`imported/`](imported/) | Original standalone platform, library, infrastructure and specification snapshots; each project starts at its actual root. |
-| [`docs/`](docs/) | Ecosystem-level architecture, direction and repository navigation. |
-| [`.cursor/plans/`](.cursor/plans/) | Existing engineering plans. |
+All projects, imported snapshots and portfolio material live directly at the repository root. Categories below are navigation labels only, not directories. Each project keeps its existing internal layout and independent build configuration.
 
-Start with the [repository structure and relocation map](docs/repository-structure.md). For a specific application, open its own README or manifest; this repository is a collection of independent projects, not a newly unified package workspace.
+| Category | Root entries |
+| --- | --- |
+| Products | [harbor/](harbor/), [kingsmen/](kingsmen/), [krafta/](krafta/), [loki/](loki/), [murphui/](murphui/), [vaulta/](vaulta/) |
+| Portfolio | [60a-site/](60a-site/), [cartiva/](cartiva/), [forma/](forma/), [jotly/](jotly/), [learnova/](learnova/), [plan.md](plan.md), [relato/](relato/), [school-site](school-site), [school.md](school.md) |
+| Imported snapshots | [Cross_Cutting_Capabilities_A_to_R_PDFs/](Cross_Cutting_Capabilities_A_to_R_PDFs/), [app-service/](app-service/), [atlas-web-intelligence-platform/](atlas-web-intelligence-platform/), [cpg_kubera_documentation_bundle/](cpg_kubera_documentation_bundle/), [dbaas-platform/](dbaas-platform/), [es-toolkit-expanded/](es-toolkit-expanded/), [foundation-validation/](foundation-validation/), [internal-workflow-paas/](internal-workflow-paas/), [kubera-monorepo/](kubera-monorepo/), [kubernetes-helm-starter-kit/](kubernetes-helm-starter-kit/), [mobile-delivery-paas/](mobile-delivery-paas/), [notification-paas/](notification-paas/), [pi-platform/](pi-platform/), [react-toolkit/](react-toolkit/), [saas-paas-capabilities-monorepo/](saas-paas-capabilities-monorepo/), [sapling-business-suite/](sapling-business-suite/), [sapling-cloud/](sapling-cloud/), [sapling-cms/](sapling-cms/), [sapling-core/](sapling-core/), [sapling-governance/](sapling-governance/) |
+| Repository documentation | [`docs/`](docs/) and [`.cursor/plans/`](.cursor/plans/) |
+
+Start with the [repository structure and relocation map](docs/repository-structure.md). Open the relevant project's own README or manifest for local setup. This repository remains a collection of independent projects, not a unified dependency workspace.
 
 ## Ecosystem vision (existing content)
 
