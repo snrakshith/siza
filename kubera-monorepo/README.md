@@ -61,3 +61,15 @@ Drizzle ORM is an open-source SQL toolkit; see https://github.com/drizzle-team/d
 ## Required before production
 
 Read `docs/IMPLEMENTATION_GAPS.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, and `docs/TEST_PLAN.md`. Do not treat green builds or running containers as a claim of production readiness.
+
+## Architecture PDF specifications
+
+The original seven Kubera specification PDFs are colocated with the existing Markdown documentation:
+
+- [01-platform-architecture-and-contracts.pdf](docs/01-platform-architecture-and-contracts.pdf)
+- [02-catalog-checkout-and-orders.pdf](docs/02-catalog-checkout-and-orders.pdf)
+- [03-payments-ledger-and-reconciliation.pdf](docs/03-payments-ledger-and-reconciliation.pdf)
+- [04-billing-usage-and-credits.pdf](docs/04-billing-usage-and-credits.pdf)
+- [05-entitlements-distribution-licenses-affiliates.pdf](docs/05-entitlements-distribution-licenses-affiliates.pdf)
+- [06-kubera-unified-client-sdk.pdf](docs/06-kubera-unified-client-sdk.pdf)
+- [07-api-json-schema-and-events.pdf](docs/07-api-json-schema-and-events.pdf)
