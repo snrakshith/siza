@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ValidationError, v } from "../src/index.js";
+import { ValidationError, v } from "../../src/validation/index.js";
 
 describe("foundation validation core", () => {
   it("validates strings and accumulates rule issues", () => {

@@ -4,11 +4,11 @@ Siza contains independent applications, product implementations and imported sou
 
 ## Where to start
 
-All 35 former group entries now live directly at the repository root. Categories remain navigation labels only.
+The earlier root flattening moved 35 group entries directly to the root. The utility and validation toolkits have since been consolidated into `react-toolkit/`; categories remain navigation labels only.
 
 - Products: [harbor/](../harbor/), [kingsmen/](../kingsmen/), [krafta/](../krafta/), [loki/](../loki/), [murphui/](../murphui/), [vaulta/](../vaulta/).
 - Portfolio: [60a-site/](../60a-site/), [cartiva/](../cartiva/), [forma/](../forma/), [jotly/](../jotly/), [learnova/](../learnova/), [plan.md](../plan.md), [relato/](../relato/), [school-site](../school-site), [school.md](../school.md). The school-site entry remains a Git link.
-- Imported snapshots: [Cross_Cutting_Capabilities_A_to_R_PDFs/](../Cross_Cutting_Capabilities_A_to_R_PDFs/), [app-service/](../app-service/), [atlas-web-intelligence-platform/](../atlas-web-intelligence-platform/), [cpg_kubera_documentation_bundle/](../cpg_kubera_documentation_bundle/), [dbaas-platform/](../dbaas-platform/), [es-toolkit-expanded/](../es-toolkit-expanded/), [foundation-validation/](../foundation-validation/), [internal-workflow-paas/](../internal-workflow-paas/), [kubera-monorepo/](../kubera-monorepo/), [kubernetes-helm-starter-kit/](../kubernetes-helm-starter-kit/), [mobile-delivery-paas/](../mobile-delivery-paas/), [notification-paas/](../notification-paas/), [pi-platform/](../pi-platform/), [react-toolkit/](../react-toolkit/), [saas-paas-capabilities-monorepo/](../saas-paas-capabilities-monorepo/), [sapling-business-suite/](../sapling-business-suite/), [sapling-cloud/](../sapling-cloud/), [sapling-cms/](../sapling-cms/), [sapling-core/](../sapling-core/), [sapling-governance/](../sapling-governance/).
+- Imported snapshots: [Cross_Cutting_Capabilities_A_to_R_PDFs/](../Cross_Cutting_Capabilities_A_to_R_PDFs/), [app-service/](../app-service/), [atlas-web-intelligence-platform/](../atlas-web-intelligence-platform/), [cpg_kubera_documentation_bundle/](../cpg_kubera_documentation_bundle/), [dbaas-platform/](../dbaas-platform/), [internal-workflow-paas/](../internal-workflow-paas/), [kubera-monorepo/](../kubera-monorepo/), [kubernetes-helm-starter-kit/](../kubernetes-helm-starter-kit/), [mobile-delivery-paas/](../mobile-delivery-paas/), [notification-paas/](../notification-paas/), [pi-platform/](../pi-platform/), [react-toolkit/](../react-toolkit/), [saas-paas-capabilities-monorepo/](../saas-paas-capabilities-monorepo/), [sapling-business-suite/](../sapling-business-suite/), [sapling-cloud/](../sapling-cloud/), [sapling-cms/](../sapling-cms/), [sapling-core/](../sapling-core/), [sapling-governance/](../sapling-governance/).
 - [Architecture](architecture.md), [product intelligence](product-intelligence.md), [platform direction](platform-direction.md), and [ecosystem diagram](assets/sapling-ecosystem-platform-architecture.png).
 
 ## Root flattening relocation map
@@ -22,8 +22,8 @@ The second structural pass removes the three grouping directories. Every immedia
 | `imported/atlas-web-intelligence-platform` | [atlas-web-intelligence-platform/](../atlas-web-intelligence-platform/) | Project directory |
 | `imported/cpg_kubera_documentation_bundle` | [cpg_kubera_documentation_bundle/](../cpg_kubera_documentation_bundle/) | Project directory |
 | `imported/dbaas-platform` | [dbaas-platform/](../dbaas-platform/) | Project directory |
-| `imported/es-toolkit-expanded` | [es-toolkit-expanded/](../es-toolkit-expanded/) | Project directory |
-| `imported/foundation-validation` | [foundation-validation/](../foundation-validation/) | Project directory |
+| `imported/es-toolkit-expanded` | [react-toolkit/src/utils/](../react-toolkit/src/utils/) and [server/](../react-toolkit/src/server/) | Consolidated module |
+| `imported/foundation-validation` | [react-toolkit/src/validation/](../react-toolkit/src/validation/) | Consolidated module |
 | `imported/internal-workflow-paas` | [internal-workflow-paas/](../internal-workflow-paas/) | Project directory |
 | `imported/kubera-monorepo` | [kubera-monorepo/](../kubera-monorepo/) | Project directory |
 | `imported/kubernetes-helm-starter-kit` | [kubernetes-helm-starter-kit/](../kubernetes-helm-starter-kit/) | Project directory |
@@ -66,8 +66,8 @@ Every path below refers to a complete existing Git subtree, reused without modif
 | `original/atlas-web-intelligence-platform/` | [`atlas-web-intelligence-platform/`](../atlas-web-intelligence-platform/) | 25 |
 | `original/cpg_kubera_documentation_bundle/` | [`cpg_kubera_documentation_bundle/`](../cpg_kubera_documentation_bundle/) | 7 |
 | `original/dbaas-platform-typescript/dbaas-platform/` | [`dbaas-platform/`](../dbaas-platform/) | 38 |
-| `original/es-toolkit-expanded/` | [`es-toolkit-expanded/`](../es-toolkit-expanded/) | 11 |
-| `original/foundation-validation/foundation-validation/` | [`foundation-validation/`](../foundation-validation/) | 15 |
+| `original/es-toolkit-expanded/` | [`react-toolkit/src/utils/`](../react-toolkit/src/utils/) and [`src/server/`](../react-toolkit/src/server/) | 11 |
+| `original/foundation-validation/foundation-validation/` | [`react-toolkit/src/validation/`](../react-toolkit/src/validation/) | 15 |
 | `original/internal-workflow-paas/` | [`internal-workflow-paas/`](../internal-workflow-paas/) | 36 |
 | `original/kubera-typescript-billing-distribution-monorepo/kubera-monorepo/` | [`kubera-monorepo/`](../kubera-monorepo/) | 37 |
 | `original/kubernetes-helm-starter-kit/kubernetes-helm-starter-kit/` | [`kubernetes-helm-starter-kit/`](../kubernetes-helm-starter-kit/) | 25 |
@@ -88,6 +88,10 @@ Every path below refers to a complete existing Git subtree, reused without modif
 | `p-intelegence.md` | [`docs/product-intelligence.md`](../docs/product-intelligence.md) |
 | `pivot.md` | [`docs/platform-direction.md`](../docs/platform-direction.md) |
 | `original/Sapling Ecosystem Platform Architecture.png` | [`docs/assets/sapling-ecosystem-platform-architecture.png`](../docs/assets/sapling-ecosystem-platform-architecture.png) |
+
+## Toolkit consolidation
+
+The original utility and validation source, tests, examples, licenses and documentation are maintained in one [React toolkit](../react-toolkit/). See the [consolidation guide](../react-toolkit/docs/CONSOLIDATION.md) for the exact file relocation and public module boundaries. Historical tracked-entry counts above describe the original snapshots, not current package totals.
 
 ## Conventions and scope
 

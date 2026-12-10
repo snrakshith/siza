@@ -1,4 +1,4 @@
-import { v } from "../src/index.js";
+import { v } from "../../src/validation/index.js";
 
 const CreateProject = v.object({
   name: v.string().min(3).max(100),

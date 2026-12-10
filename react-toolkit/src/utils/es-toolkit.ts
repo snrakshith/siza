@@ -151,7 +151,7 @@ export const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}(
 export const toStringSafe = (value: unknown): string => value == null ? "" : String(value);
 
 export function getPath<T = unknown>(object: unknown, path: string | readonly (string | number)[], fallback?: T): unknown | T {
-  const parts = Array.isArray(path) ? path : path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
+  const parts = typeof path === "string" ? path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean) : path;
   let current: any = object;
   for (const part of parts) {
     if (current == null || !Object.prototype.hasOwnProperty.call(Object(current), part)) return fallback;
@@ -160,7 +160,7 @@ export function getPath<T = unknown>(object: unknown, path: string | readonly (s
   return current === undefined ? fallback : current;
 }
 export function setPath<T extends object>(object: T, path: string | readonly (string | number)[], value: unknown): T {
-  const parts = Array.isArray(path) ? [...path] : path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
+  const parts = typeof path === "string" ? path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean) : [...path];
   if (!parts.length) return object;
   let current: any = object;
   for (const part of parts.slice(0, -1)) {
