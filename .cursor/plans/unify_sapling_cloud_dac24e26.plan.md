@@ -43,7 +43,7 @@ Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in arch
 - Developer portal: **Sapling Console**
 - Unified SDK: **`@sapling/sdk`**
 - Identity and access: **Sapling IdentityOS**
-- Product intelligence: **Sapling InsightOS** (this is [pi-platform](g:\sapling\Product_Intelligence_TypeScript_Monorepo\pi-platform), not the suite BI module)
+- Product intelligence: **Sapling InsightOS** (this is [pi-platform](../../imported/pi-platform), not the suite BI module)
 - Billing and entitlements: **Sapling Kubera**
 - Database PaaS: **Sapling DataForge**
 - Notifications: **Sapling Pingora**
@@ -56,24 +56,24 @@ Tagline: **Plant an idea. Build anything.** Use **Sapling** consistently in arch
 
 Today they happen to live in two bundles. Target layout treats each like Orbit:
 
-- **Sapling IdentityOS** — from [sapling-core `apps/api/src/identity.ts`](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\identity.ts)
-- **Sapling DocumentOS** — from [documents.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\documents.ts)
-- **Sapling AuditOS** — from [audit.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\audit.ts)
-- **Sapling GatewayOS** — from [gateway.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\gateway.ts) (API keys and route config). Distinct from the new Console **BFF** in `apps/gateway`.
-- **Sapling ConsentOS** — from [apps/consent-api](g:\sapling\sapling-governance\sapling-governance\apps\consent-api)
-- **Sapling ComplianceOS** — from [apps/compliance-api](g:\sapling\sapling-governance\sapling-governance\apps\compliance-api)
+- **Sapling IdentityOS** — from [sapling-core `apps/api/src/identity.ts`](../../imported/sapling-core/apps/api/src/identity.ts)
+- **Sapling DocumentOS** — from [documents.ts](../../imported/sapling-core/apps/api/src/documents.ts)
+- **Sapling AuditOS** — from [audit.ts](../../imported/sapling-core/apps/api/src/audit.ts)
+- **Sapling GatewayOS** — from [gateway.ts](../../imported/sapling-core/apps/api/src/gateway.ts) (API keys and route config). Distinct from the new Console **BFF** in `apps/gateway`.
+- **Sapling ConsentOS** — from [apps/consent-api](../../imported/sapling-governance/apps/consent-api)
+- **Sapling ComplianceOS** — from [apps/compliance-api](../../imported/sapling-governance/apps/compliance-api)
 
 **Named now (no official name existed):**
 
-- Headless CMS ([sapling-cms](g:\sapling\sapling-cms\sapling-cms)): **Sapling Folio**
-- 12-domain IaaS catalog ([sapling-internal-cloud](g:\sapling\sapling-internal-cloud\sapling-cloud)): **Sapling Control Plane**
-- Validation lib ([foundation-validation](g:\sapling\foundation-validation\foundation-validation)): **`@sapling/validation`**
-- React toolkit ([react-toolkit-mvp](g:\sapling\react-toolkit-mvp\react-toolkit)): **`@sapling/react-toolkit`**
-- Utility toolkit ([es-toolkit-expanded](g:\sapling\es-toolkit-expanded)): **`@sapling/toolkit`**
+- Headless CMS ([sapling-cms](../../imported/sapling-cms)): **Sapling Folio**
+- 12-domain IaaS catalog ([sapling-internal-cloud](../../imported/sapling-cloud)): **Sapling Control Plane**
+- Validation lib ([foundation-validation](../../imported/foundation-validation)): **`@sapling/validation`**
+- React toolkit ([react-toolkit-mvp](../../imported/react-toolkit)): **`@sapling/react-toolkit`**
+- Utility toolkit ([es-toolkit-expanded](../../imported/es-toolkit-expanded)): **`@sapling/toolkit`**
 - Cross-cutting libs: **Sapling Platform Libraries** (`@platform/*` A–R stay named as-is until a later rename)
-- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](g:\sapling\kubernetes-helm-starter-kit\kubernetes-helm-starter-kit); keep [app-service-0.1.0](g:\sapling\app-service-0.1.0) as history)
+- Helm + pipeline templates: **Shipyard** (canonical chart from [kubernetes-helm-starter-kit](../../imported/kubernetes-helm-starter-kit); keep [app-service-0.1.0](../../imported/app-service) as history)
 
-Business Suite areas in [ARCHITECTURE.md](g:\sapling\sapling-business-suite-unified-ui\sapling-business-suite\docs\ARCHITECTURE.md) stay suite modules (ReachOS, DealOS, RevenueOS, CareOS, PeopleOS, FinanceOS, GovernanceOS, ProductOS, OperationsOS). Suite **GovernanceOS** is legal/business process, not ConsentOS/ComplianceOS. Suite analytics stays **BusinessIntelligence** and consumes **InsightOS**.
+Business Suite areas in [ARCHITECTURE.md](../../imported/sapling-business-suite/docs/ARCHITECTURE.md) stay suite modules (ReachOS, DealOS, RevenueOS, CareOS, PeopleOS, FinanceOS, GovernanceOS, ProductOS, OperationsOS). Suite **GovernanceOS** is legal/business process, not ConsentOS/ComplianceOS. Suite analytics stays **BusinessIntelligence** and consumes **InsightOS**.
 
 Phase 0 does **not** rewrite every `package.json` inside `imported/`. New product folders and Console/SDK use official names. `docs/architecture/NAMING.md` maps old folders to products.
 
@@ -118,8 +118,8 @@ products/
 
 How the copy maps from current code:
 
-- sapling-core is a modular monolith: [identity.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\identity.ts), [documents.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\documents.ts), [audit.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\audit.ts), [gateway.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\gateway.ts), shared [schema.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\schema.ts) / [common.ts](g:\sapling\sapling-cloud-core-services\sapling-core\apps\api\src\common.ts). Each product gets its own `apps/api`, schema slice, and `docs/` (copy relevant HLD/LLD/PRD sections; leave the combined files in `imported/sapling-core/docs/`).
-- sapling-governance already has two deployables ([consent-api](g:\sapling\sapling-governance\sapling-governance\apps\consent-api), [compliance-api](g:\sapling\sapling-governance\sapling-governance\apps\compliance-api)). Split the unified console later; until then Console can mount the existing UI at `/consentos` and `/complianceos` with different default routes. Copy each API + SDK + its docs into `products/`. Keep `imported/sapling-governance/` intact.
+- sapling-core is a modular monolith: [identity.ts](../../imported/sapling-core/apps/api/src/identity.ts), [documents.ts](../../imported/sapling-core/apps/api/src/documents.ts), [audit.ts](../../imported/sapling-core/apps/api/src/audit.ts), [gateway.ts](../../imported/sapling-core/apps/api/src/gateway.ts), shared [schema.ts](../../imported/sapling-core/apps/api/src/schema.ts) / [common.ts](../../imported/sapling-core/apps/api/src/common.ts). Each product gets its own `apps/api`, schema slice, and `docs/` (copy relevant HLD/LLD/PRD sections; leave the combined files in `imported/sapling-core/docs/`).
+- sapling-governance already has two deployables ([consent-api](../../imported/sapling-governance/apps/consent-api), [compliance-api](../../imported/sapling-governance/apps/compliance-api)). Split the unified console later; until then Console can mount the existing UI at `/consentos` and `/complianceos` with different default routes. Copy each API + SDK + its docs into `products/`. Keep `imported/sapling-governance/` intact.
 
 Shared Postgres in the snapshot is an implementation accident, not a product boundary (core HLD already says that).
 
